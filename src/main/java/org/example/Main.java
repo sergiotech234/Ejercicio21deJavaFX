@@ -1,52 +1,92 @@
 package org.example;
 
+// Importación de clases necesarias de JavaFX
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.VBox;
-import javafx.geometry.Pos;
 import javafx.stage.Stage;
 
+// Clase Optional para manejar resultados opcionales
 import java.util.Optional;
 
+// Clase principal que hereda de Application
 public class Main extends Application {
 
+    // Método que inicia la interfaz gráfica
     @Override
     public void start(Stage primaryStage) {
 
-        Button boton = new Button("Ingresar texto");
+        // Crear botón
+        Button boton =
+                new Button("Ingresar texto");
 
-        // Evento del botón
-        boton.setOnAction(e -> abrirDialogo());
+        // Evento del botón:
+        // llama al método abrirDialogo()
+        boton.setOnAction(
+                e -> abrirDialogo()
+        );
 
+        // Crear VBox con separación de 20 píxeles
         VBox root = new VBox(20);
+
+        // Añadir botón al contenedor
         root.getChildren().add(boton);
 
-        Scene scene = new Scene(root, 300, 200);
+        // Crear escena
+        Scene scene =
+                new Scene(root, 300, 200);
 
-        primaryStage.setTitle("Diálogo de entrada");
+        // Configurar ventana principal
+        primaryStage.setTitle(
+                "Diálogo de entrada"
+        );
+
+        // Asignar escena
         primaryStage.setScene(scene);
+
+        // Mostrar ventana
         primaryStage.show();
     }
 
-    // Método privado
+    // Método privado encargado de abrir
+    // una ventana de entrada de texto
     private void abrirDialogo() {
 
-        TextInputDialog dialogo = new TextInputDialog();
+        // Crear diálogo para introducir texto
+        TextInputDialog dialogo =
+                new TextInputDialog();
 
-        dialogo.setTitle("Entrada de texto");
-        dialogo.setHeaderText("Introduce un texto");
-        dialogo.setContentText("Escribe aquí:");
+        // Configurar título
+        dialogo.setTitle(
+                "Entrada de texto"
+        );
 
-        // Obtener resultado
-        Optional<String> resultado = dialogo.showAndWait();
+        // Configurar encabezado
+        dialogo.setHeaderText(
+                "Introduce un texto"
+        );
 
+        // Texto descriptivo del campo
+        dialogo.setContentText(
+                "Escribe aquí:"
+        );
+
+        // Mostrar ventana y obtener resultado
+        Optional<String> resultado =
+                dialogo.showAndWait();
+
+        // Si el usuario escribió algo y pulsó aceptar,
+        // se imprime el texto en consola
         resultado.ifPresent(texto ->
-                System.out.println("Texto ingresado: " + texto)
+                System.out.println(
+                        "Texto ingresado: " + texto
+                )
         );
     }
 
+    // Método principal que inicia aplicación
     public static void main(String[] args) {
         launch(args);
     }
